@@ -1,0 +1,44 @@
+{
+  "completed": true,
+  "model": "proposed_tradeoff_fusion_f_h2lite_refine_ft256",
+  "base_model": "proposed_tradeoff_fusion",
+  "model_kwargs": {
+    "boundary_depth": 2,
+    "context_channels": [
+      72,
+      104,
+      144
+    ],
+    "context_depths": [
+      1,
+      1,
+      1
+    ],
+    "detail_depth": 2,
+    "dropout": 0.03,
+    "h2_refine_depth": 1,
+    "mamba_expansion": 1.0,
+    "mamba_kernel": 7,
+    "stem_channels": [
+      16,
+      32,
+      48
+    ],
+    "variant": "f_h2lite_refine"
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/proposed/proposed_tradeoff_fusion_f_h2lite_refine_ft256",
+  "final_epoch": 87,
+  "target_epochs": 150,
+  "next_epoch": 88,
+  "early_stopped": true,
+  "best_score": 0.6448674151018402,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/proposed/proposed_tradeoff_fusion_f_h2lite_refine_ft256/proposed_tradeoff_fusion_f_h2lite_refine_ft256/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/proposed/proposed_tradeoff_fusion_f_h2lite_refine_ft256/proposed_tradeoff_fusion_f_h2lite_refine_ft256/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/proposed/proposed_tradeoff_fusion_f_h2lite_refine_ft256/training/proposed_tradeoff_fusion_f_h2lite_refine_ft256/training_log.csv"
+}

@@ -1,0 +1,141 @@
+{
+  "timestamp": "2026-05-21T17:17:38",
+  "git_commit": "68e153d1b0cecadf691d1ac5a8fe7f0902f4cd95",
+  "command_line": [
+    "benchmark/benchmark_model_size.py",
+    "--dataset-config",
+    "phenobench_3class",
+    "--result-name",
+    "raspberry_eval/phenobench_3class/rpi5_16gb_proxy/mambaout_femto_fpn",
+    "--model",
+    "mambaout_femto_fpn",
+    "--model-id",
+    "mambaout_femto_fpn",
+    "--height",
+    "608",
+    "--width",
+    "608",
+    "--output-dir",
+    "raspberry_eval/results/phenobench_3class/rpi5_16gb_proxy/mambaout_femto_fpn/model_size"
+  ],
+  "python_version": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch_version": "2.5.1",
+  "torch_cuda_version": null,
+  "cuda_available": false,
+  "script": "benchmark_model_size.py",
+  "dataset_config_name": "phenobench_3class",
+  "dataset_name": "phenobench",
+  "class_mode": "3class",
+  "result_name": "raspberry_eval/phenobench_3class/rpi5_16gb_proxy/mambaout_femto_fpn",
+  "dataset_config": {
+    "dataset_config_name": "phenobench_3class",
+    "dataset_name": "phenobench",
+    "class_mode": "3class",
+    "result_name": "phenobench_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 3,
+    "band_order": [
+      "R",
+      "G",
+      "B"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "PhenoBench 3-class crop/weed/background setup with partial crop/weed labels merged into crop/weed.",
+    "source_note": "PhenoBench v1.10 semantics use background (0), crop (1), weed (2), partial crop (3), and partial weed (4). This collapsed mode maps partial crop to crop and partial weed to weed.",
+    "source_url": "https://www.phenobench.org/dataset.html",
+    "citation_url": "https://arxiv.org/abs/2306.04557",
+    "expected_folder_structure": "data/phenobench/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official train is split into project train/val by scripts/organize_raw_datasets.py.",
+      "Official val is used as project test because the official test split has no public masks.",
+      "Use phenobench_5class to preserve partial crop and partial weed as separate official classes."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "mambaout_femto_fpn",
+  "model_id": "mambaout_femto_fpn",
+  "model_kwargs": {},
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "input_channels": 3,
+  "band_order": [
+    "R",
+    "G",
+    "B"
+  ],
+  "height": 608,
+  "width": 608,
+  "device": "cpu",
+  "output_dir": "raspberry_eval/results/phenobench_3class/rpi5_16gb_proxy/mambaout_femto_fpn/model_size",
+  "summary": {
+    "model": "mambaout_femto_fpn",
+    "base_model": "mambaout_femto_fpn",
+    "model_id": "mambaout_femto_fpn",
+    "model_kwargs": "{}",
+    "dataset_config_name": "phenobench_3class",
+    "dataset_name": "phenobench",
+    "class_mode": "3class",
+    "result_name": "raspberry_eval/phenobench_3class/rpi5_16gb_proxy/mambaout_femto_fpn",
+    "parameters": 6486579,
+    "trainable_parameters": 6486579,
+    "estimated_size_mb": 24.744,
+    "input_shape": [
+      1,
+      3,
+      608,
+      608
+    ],
+    "output_shape": [
+      1,
+      3,
+      608,
+      608
+    ],
+    "correct_logits_shape": true
+  }
+}

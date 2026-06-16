@@ -1,0 +1,29 @@
+name: cpu-agri-seg-cuda
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - numpy
+  - pandas
+  - pillow
+  - tqdm
+  - pyyaml
+  - psutil
+  - scikit-image
+  - tifffile
+  - pip:
+      - --index-url https://download.pytorch.org/whl/cu128
+      - --extra-index-url https://pypi.org/simple
+      - torch
+      - torchvision
+      - torchaudio
+      - opencv-python
+      - albumentations
+      - yacs
+      - thop
+      - fvcore
+      - segmentation-models-pytorch
+      - timm
+      - "transformers<5"

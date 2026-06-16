@@ -1,0 +1,191 @@
+{
+  "timestamp": "2026-06-06T22:31:04",
+  "git_commit": "92a242c95b8becf7eacc9d237beeecf62d502c55",
+  "command_line": [
+    "benchmark/benchmark_latency_cpu.py",
+    "--model",
+    "milioto_bonnet_agri",
+    "--model-id",
+    "milioto_bonnet_agri_ft256",
+    "--dataset-config",
+    "weedsgalore_3class",
+    "--result-name",
+    "weedsgalore_3class/baselines/milioto_bonnet_agri_ft256",
+    "--height",
+    "256",
+    "--width",
+    "256",
+    "--batch-size",
+    "1",
+    "--checkpoint",
+    "checkpoints/weedsgalore_3class/baselines/milioto_bonnet_agri_ft256/milioto_bonnet_agri_ft256/best.pth",
+    "--output-dir",
+    "results/weedsgalore_3class/baselines/milioto_bonnet_agri_ft256/latency_gpu",
+    "--model-kwargs",
+    "{\"channels\": [32, 48, 64, 96], \"decoder_depths\": [1, 1, 1], \"dropout\": 0.05, \"encoder_depths\": [1, 2, 2, 2], \"use_background_cues\": false, \"use_multispectral_indices\": false}",
+    "--device",
+    "cuda",
+    "--threads",
+    "8",
+    "--warmup",
+    "30",
+    "--runs",
+    "100"
+  ],
+  "python_version": "3.12.13 (main, Jun  2 2026, 22:27:15) [Clang 22.1.3 ]",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "torch_version": "2.6.0+cu124",
+  "torch_cuda_version": "12.4",
+  "cuda_available": true,
+  "cuda_device_index": 0,
+  "cuda_device_name": "NVIDIA GeForce GTX 1650 SUPER",
+  "cuda_device_capability": [
+    7,
+    5
+  ],
+  "script": "benchmark_latency_cpu.py",
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/baselines/milioto_bonnet_agri_ft256",
+  "dataset_config": {
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 5,
+    "band_order": [
+      "R",
+      "G",
+      "B",
+      "RE",
+      "NIR"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "WeedsGalore 3-class crop/weed/background setup.",
+    "source_note": "Confirmed from the official WeedsGalore release and paper: maize/crop plus four weed classes are available; this mode merges all weed species into one weed class.",
+    "source_url": "https://github.com/GFZ/weedsgalore",
+    "citation_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Celikkan_WeedsGalore_A_Multispectral_and_Multitemporal_UAV-Based_Dataset_for_Crop_and_WACV_2025_paper.pdf",
+    "expected_folder_structure": "data/weedsgalore/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official release layout may use semantics/ instead of masks/; the loader accepts masks, semantics, or label_index.",
+      "Raw classes 2,3,4,5 are merged into class 2 weed."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "milioto_bonnet_agri",
+  "model_id": "milioto_bonnet_agri_ft256",
+  "model_kwargs": {
+    "channels": [
+      32,
+      48,
+      64,
+      96
+    ],
+    "decoder_depths": [
+      1,
+      1,
+      1
+    ],
+    "dropout": 0.05,
+    "encoder_depths": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "use_background_cues": false,
+    "use_multispectral_indices": false
+  },
+  "checkpoint": "checkpoints/weedsgalore_3class/baselines/milioto_bonnet_agri_ft256/milioto_bonnet_agri_ft256/best.pth",
+  "checkpoint_epoch": 97,
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 5,
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "RE",
+    "NIR"
+  ],
+  "height": 256,
+  "width": 256,
+  "device": "cuda",
+  "output_dir": "results/weedsgalore_3class/baselines/milioto_bonnet_agri_ft256/latency_gpu",
+  "summary": {
+    "model": "milioto_bonnet_agri_ft256",
+    "base_model": "milioto_bonnet_agri",
+    "model_kwargs": "{\"channels\": [32, 48, 64, 96], \"decoder_depths\": [1, 1, 1], \"dropout\": 0.05, \"encoder_depths\": [1, 2, 2, 2], \"use_background_cues\": false, \"use_multispectral_indices\": false}",
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class/baselines/milioto_bonnet_agri_ft256",
+    "device": "cuda",
+    "input_shape": "256x256x5",
+    "batch_size": 1,
+    "threads": 8,
+    "warmup": 30,
+    "runs": 100,
+    "mean_ms": 15.161794699706661,
+    "median_ms": 13.354585498746019,
+    "std_ms": 4.667100557562874,
+    "min_ms": 11.956931000895565,
+    "max_ms": 33.31324600003427,
+    "fps_mean": 65.95525264692756,
+    "fps_median": 74.88064680808692,
+    "cpu_model": "AMD Ryzen 5 2600 Six-Core Processor",
+    "p90_ms": 21.270452199314615,
+    "p95_ms": 27.802997601793322,
+    "p99_ms": 30.688071913427862
+  }
+}

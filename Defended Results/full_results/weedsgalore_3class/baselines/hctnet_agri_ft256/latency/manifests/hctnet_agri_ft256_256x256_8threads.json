@@ -1,0 +1,183 @@
+{
+  "timestamp": "2026-06-05T01:13:08",
+  "git_commit": "553342098f637039d578345df0e7e42cb75c2acd",
+  "command_line": [
+    "benchmark/benchmark_latency_cpu.py",
+    "--model",
+    "hctnet_agri",
+    "--model-id",
+    "hctnet_agri_ft256",
+    "--dataset-config",
+    "weedsgalore_3class",
+    "--result-name",
+    "weedsgalore_3class/experiments/hctnet_agri_ft256",
+    "--height",
+    "256",
+    "--width",
+    "256",
+    "--threads",
+    "8",
+    "--batch-size",
+    "1",
+    "--model-kwargs",
+    "{\"channels\": [16, 24, 32, 48, 64], \"decoder_channels\": 48, \"dropout\": 0.05, \"embed_dim\": 64, \"mlp_ratio\": 2.0, \"sr_ratio\": 2, \"transformer_depth\": 1, \"transformer_heads\": 2}",
+    "--checkpoint",
+    "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/hctnet_agri_ft256/hctnet_agri_ft256/best.pth",
+    "--device",
+    "cpu",
+    "--warmup",
+    "30",
+    "--runs",
+    "100"
+  ],
+  "python_version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch_version": "2.12.0+cu130",
+  "torch_cuda_version": "13.0",
+  "cuda_available": true,
+  "cuda_device_index": 0,
+  "cuda_device_name": "NVIDIA GeForce RTX 5090",
+  "cuda_device_capability": [
+    12,
+    0
+  ],
+  "script": "benchmark_latency_cpu.py",
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/hctnet_agri_ft256",
+  "dataset_config": {
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 5,
+    "band_order": [
+      "R",
+      "G",
+      "B",
+      "RE",
+      "NIR"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "WeedsGalore 3-class crop/weed/background setup.",
+    "source_note": "Confirmed from the official WeedsGalore release and paper: maize/crop plus four weed classes are available; this mode merges all weed species into one weed class.",
+    "source_url": "https://github.com/GFZ/weedsgalore",
+    "citation_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Celikkan_WeedsGalore_A_Multispectral_and_Multitemporal_UAV-Based_Dataset_for_Crop_and_WACV_2025_paper.pdf",
+    "expected_folder_structure": "data/weedsgalore/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official release layout may use semantics/ instead of masks/; the loader accepts masks, semantics, or label_index.",
+      "Raw classes 2,3,4,5 are merged into class 2 weed."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "hctnet_agri",
+  "model_id": "hctnet_agri_ft256",
+  "model_kwargs": {
+    "channels": [
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "decoder_channels": 48,
+    "dropout": 0.05,
+    "embed_dim": 64,
+    "mlp_ratio": 2.0,
+    "sr_ratio": 2,
+    "transformer_depth": 1,
+    "transformer_heads": 2
+  },
+  "checkpoint": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/hctnet_agri_ft256/hctnet_agri_ft256/best.pth",
+  "checkpoint_epoch": 138,
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 5,
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "RE",
+    "NIR"
+  ],
+  "height": 256,
+  "width": 256,
+  "device": "cpu",
+  "output_dir": "results/weedsgalore_3class/experiments/hctnet_agri_ft256/latency",
+  "summary": {
+    "model": "hctnet_agri_ft256",
+    "base_model": "hctnet_agri",
+    "model_kwargs": "{\"channels\": [16, 24, 32, 48, 64], \"decoder_channels\": 48, \"dropout\": 0.05, \"embed_dim\": 64, \"mlp_ratio\": 2.0, \"sr_ratio\": 2, \"transformer_depth\": 1, \"transformer_heads\": 2}",
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class/experiments/hctnet_agri_ft256",
+    "device": "cpu",
+    "input_shape": "256x256x5",
+    "batch_size": 1,
+    "threads": 8,
+    "warmup": 30,
+    "runs": 100,
+    "mean_ms": 15.58692604980024,
+    "median_ms": 14.900865498930216,
+    "std_ms": 2.168699745306554,
+    "min_ms": 12.760288002027664,
+    "max_ms": 25.216344998625573,
+    "fps_mean": 64.15633183893985,
+    "fps_median": 67.11019571794628,
+    "cpu_model": "AMD Ryzen 9 9950X 16-Core Processor",
+    "p90_ms": 18.03837229817873,
+    "p95_ms": 18.635046900453744,
+    "p99_ms": 23.960652758978547
+  }
+}

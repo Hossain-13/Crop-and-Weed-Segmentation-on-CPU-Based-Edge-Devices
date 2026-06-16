@@ -1,0 +1,33 @@
+dataset_config_name: weedsgalore_6class
+dataset_name: weedsgalore
+class_mode: 6class
+result_name: weedsgalore_6class
+task_type: multiclass_semantic_segmentation
+num_classes: 6
+class_names: ["background", "crop", "amaranth", "barnyard_grass", "quickweed", "weed_other"]
+ignore_index: 255
+input_channels: 5
+band_order: ["R", "G", "B", "RE", "NIR"]
+default_vis_channels: [0, 1, 2]
+image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_mode: integer
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+  5: 5
+color_mapping: null
+weed_class_indices: [2, 3, 4, 5]
+normalization_mode: per_image_minmax
+description: "WeedsGalore 6-class fine-grained crop and weed species setup."
+source_note: "Confirmed from the official WeedsGalore release and paper: this mode preserves crop plus amaranth, barnyard grass, quickweed, and weed-other labels."
+source_url: "https://github.com/GFZ/weedsgalore"
+citation_url: "https://openaccess.thecvf.com/content/WACV2025/papers/Celikkan_WeedsGalore_A_Multispectral_and_Multitemporal_UAV-Based_Dataset_for_Crop_and_WACV_2025_paper.pdf"
+expected_folder_structure: "data/weedsgalore/{train,val,test}/{images,masks}"
+notes:
+  - "Official release layout may use semantics/ instead of masks/; the loader accepts masks, semantics, or label_index."
+  - "This mode is harder than 3-class because weed species remain separate."
+requires_user_label_mapping: false

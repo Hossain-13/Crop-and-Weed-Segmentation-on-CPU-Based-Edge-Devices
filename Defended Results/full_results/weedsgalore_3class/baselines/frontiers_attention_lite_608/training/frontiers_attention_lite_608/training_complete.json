@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "model": "frontiers_attention_lite_608",
+  "base_model": "frontiers_attention_lite",
+  "model_kwargs": {},
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/frontiers_attention_lite_608",
+  "final_epoch": 133,
+  "target_epochs": 150,
+  "next_epoch": 134,
+  "early_stopped": true,
+  "best_score": 0.7251182595813959,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/frontiers_attention_lite_608/frontiers_attention_lite_608/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/frontiers_attention_lite_608/frontiers_attention_lite_608/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/experiments/frontiers_attention_lite_608/training/frontiers_attention_lite_608/training_log.csv"
+}

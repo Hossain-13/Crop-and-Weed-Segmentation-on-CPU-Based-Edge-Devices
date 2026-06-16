@@ -1,0 +1,67 @@
+{
+  "timestamp": "20260608_151250",
+  "args": {
+    "dataset": "phenobench",
+    "scope": "baselines",
+    "only": "ft256",
+    "tasks": "both",
+    "platforms": "gpu,cpu",
+    "acc_device": "cuda",
+    "models": "lightm_unet_agri_pheno_ft256,lmcsnet_agri_pheno_ft256",
+    "threads": 8,
+    "warmup": 30,
+    "runs": 100,
+    "batch_size": 1,
+    "cuda_device": 0,
+    "save_predictions": false,
+    "clean": true,
+    "config_root": "configs/experiments",
+    "dry_run": false,
+    "stop_on_failure": false
+  },
+  "warnings": [],
+  "records": [
+    {
+      "task": "accuracy",
+      "platform": "cuda",
+      "model_id": "lightm_unet_agri_pheno_ft256",
+      "output_dir": "results/phenobench_3class/baselines/lightm_unet_agri_pheno_ft256/accuracy",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "gpu",
+      "model_id": "lightm_unet_agri_pheno_ft256",
+      "output_dir": "results/phenobench_3class/baselines/lightm_unet_agri_pheno_ft256/latency_gpu",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "cpu",
+      "model_id": "lightm_unet_agri_pheno_ft256",
+      "output_dir": "results/phenobench_3class/baselines/lightm_unet_agri_pheno_ft256/latency_cpu",
+      "status": "ok"
+    },
+    {
+      "task": "accuracy",
+      "platform": "cuda",
+      "model_id": "lmcsnet_agri_pheno_ft256",
+      "output_dir": "results/phenobench_3class/baselines/lmcsnet_agri_pheno_ft256/accuracy",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "gpu",
+      "model_id": "lmcsnet_agri_pheno_ft256",
+      "output_dir": "results/phenobench_3class/baselines/lmcsnet_agri_pheno_ft256/latency_gpu",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "cpu",
+      "model_id": "lmcsnet_agri_pheno_ft256",
+      "output_dir": "results/phenobench_3class/baselines/lmcsnet_agri_pheno_ft256/latency_cpu",
+      "status": "ok"
+    }
+  ]
+}

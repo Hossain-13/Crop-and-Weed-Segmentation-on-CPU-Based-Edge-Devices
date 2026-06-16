@@ -1,0 +1,1 @@
+rank,group,display_name,variant,resolution,model_key,model_id,mIoU,foreground_mIoU,crop_iou,weed_iou,pixel_accuracy,mean_accuracy,fps_mean,mean_ms,p95_ms,threads,trained_epochs,best_val_score,status,config,result_name,result_dir,checkpoint_best,cpu_model

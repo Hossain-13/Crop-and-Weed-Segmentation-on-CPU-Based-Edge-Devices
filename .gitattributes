@@ -1,0 +1,13 @@
+# Keep line endings stable across platforms. Shell and Python must stay LF so the
+# scripts run on Linux and the Raspberry Pi regardless of where they were committed.
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Treat image and document outputs as binary.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary

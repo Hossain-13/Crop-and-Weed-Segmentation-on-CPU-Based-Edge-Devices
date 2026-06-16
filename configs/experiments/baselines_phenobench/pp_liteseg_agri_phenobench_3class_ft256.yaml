@@ -1,0 +1,56 @@
+experiment_name: pp_liteseg_agri_ft256_phenobench_3class_ft256
+
+dataset:
+  dataset_config: phenobench_3class
+  result_name: phenobench_3class/baselines/pp_liteseg_agri_ft256
+
+models:
+  - model: pp_liteseg_agri
+    model_id: pp_liteseg_agri_ft256
+    pretrained: false
+    model_kwargs:
+      channels: [16, 32, 64, 96, 128]
+      decoder_ch: 64
+      dropout: 0.03
+
+training:
+  device: cuda
+  cuda_device: 0
+  epochs: 150
+  patience: 30
+  height: 256
+  width: 256
+  lr: 1e-3
+  encoder_lr: 1e-3
+  weight_decay: 1e-2
+  scheduler: cosine
+  warmup_epochs: 3
+  freeze_encoder_epochs: 0
+  loss: paper_dice_ce
+  label_smoothing: 0.0
+  focal_weight: 0.0
+  grad_clip: 1.0
+  save_best_metric: foreground_mIoU
+  min_delta: 1e-3
+  class_weight_clip_max: 20.0
+  foreground_sampler: true
+  foreground_sampler_max_weight: 5.0
+  repeat_factor: 2
+  augment: true
+  strict_augment: false
+  ema: false
+  ema_decay: 0.999
+  amp: true
+  amp_dtype: float16
+  channels_last: true
+  torch_compile: false
+  num_workers: 8
+  threads: 8
+  pretrained: false
+
+safe_sweep:
+  batch_sizes: [16, 12, 8, 6, 4, 2, 1]
+  effective_batch_size: 16
+  resume_last: true
+  skip_done: true
+  stop_on_failure: false

@@ -1,0 +1,130 @@
+{
+  "timestamp": "20260607_224724",
+  "args": {
+    "dataset": "phenobench",
+    "scope": "proposed",
+    "only": "ft256",
+    "tasks": "both",
+    "platforms": "gpu,cpu",
+    "acc_device": "cuda",
+    "models": "h_h1micro_refine,i_h2refine_nomamba,j_h1micro_nomamba,k_h1micro_h32mamba,l_h1micro_h16mamba",
+    "threads": 8,
+    "warmup": 30,
+    "runs": 100,
+    "batch_size": 1,
+    "cuda_device": 0,
+    "save_predictions": false,
+    "clean": true,
+    "config_root": "configs/experiments",
+    "dry_run": false,
+    "stop_on_failure": false
+  },
+  "warnings": [],
+  "records": [
+    {
+      "task": "accuracy",
+      "platform": "cuda",
+      "model_id": "proposed_tradeoff_fusion_h_h1micro_refine_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_h_h1micro_refine_pheno_ft256/accuracy",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "gpu",
+      "model_id": "proposed_tradeoff_fusion_h_h1micro_refine_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_h_h1micro_refine_pheno_ft256/latency_gpu",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "cpu",
+      "model_id": "proposed_tradeoff_fusion_h_h1micro_refine_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_h_h1micro_refine_pheno_ft256/latency_cpu",
+      "status": "ok"
+    },
+    {
+      "task": "accuracy",
+      "platform": "cuda",
+      "model_id": "proposed_tradeoff_fusion_i_h2refine_nomamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_i_h2refine_nomamba_pheno_ft256/accuracy",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "gpu",
+      "model_id": "proposed_tradeoff_fusion_i_h2refine_nomamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_i_h2refine_nomamba_pheno_ft256/latency_gpu",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "cpu",
+      "model_id": "proposed_tradeoff_fusion_i_h2refine_nomamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_i_h2refine_nomamba_pheno_ft256/latency_cpu",
+      "status": "ok"
+    },
+    {
+      "task": "accuracy",
+      "platform": "cuda",
+      "model_id": "proposed_tradeoff_fusion_j_h1micro_nomamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_j_h1micro_nomamba_pheno_ft256/accuracy",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "gpu",
+      "model_id": "proposed_tradeoff_fusion_j_h1micro_nomamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_j_h1micro_nomamba_pheno_ft256/latency_gpu",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "cpu",
+      "model_id": "proposed_tradeoff_fusion_j_h1micro_nomamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_j_h1micro_nomamba_pheno_ft256/latency_cpu",
+      "status": "ok"
+    },
+    {
+      "task": "accuracy",
+      "platform": "cuda",
+      "model_id": "proposed_tradeoff_fusion_k_h1micro_h32mamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_k_h1micro_h32mamba_pheno_ft256/accuracy",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "gpu",
+      "model_id": "proposed_tradeoff_fusion_k_h1micro_h32mamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_k_h1micro_h32mamba_pheno_ft256/latency_gpu",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "cpu",
+      "model_id": "proposed_tradeoff_fusion_k_h1micro_h32mamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_k_h1micro_h32mamba_pheno_ft256/latency_cpu",
+      "status": "ok"
+    },
+    {
+      "task": "accuracy",
+      "platform": "cuda",
+      "model_id": "proposed_tradeoff_fusion_l_h1micro_h16mamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_l_h1micro_h16mamba_pheno_ft256/accuracy",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "gpu",
+      "model_id": "proposed_tradeoff_fusion_l_h1micro_h16mamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_l_h1micro_h16mamba_pheno_ft256/latency_gpu",
+      "status": "ok"
+    },
+    {
+      "task": "latency",
+      "platform": "cpu",
+      "model_id": "proposed_tradeoff_fusion_l_h1micro_h16mamba_pheno_ft256",
+      "output_dir": "results/phenobench_3class/proposed/proposed_tradeoff_fusion_l_h1micro_h16mamba_pheno_ft256/latency_cpu",
+      "status": "ok"
+    }
+  ]
+}

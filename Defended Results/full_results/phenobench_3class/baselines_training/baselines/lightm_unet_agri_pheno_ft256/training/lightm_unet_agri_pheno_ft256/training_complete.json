@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "model": "lightm_unet_agri_pheno_ft256",
+  "base_model": "lightm_unet_agri",
+  "model_kwargs": {},
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "phenobench_3class",
+  "dataset_name": "phenobench",
+  "class_mode": "3class",
+  "result_name": "phenobench_3class/baselines/lightm_unet_agri_pheno_ft256",
+  "final_epoch": 144,
+  "target_epochs": 150,
+  "next_epoch": 145,
+  "early_stopped": true,
+  "best_score": 0.764364578596348,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/phenobench_3class/baselines/lightm_unet_agri_pheno_ft256/lightm_unet_agri_pheno_ft256/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/phenobench_3class/baselines/lightm_unet_agri_pheno_ft256/lightm_unet_agri_pheno_ft256/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/phenobench_3class/baselines/lightm_unet_agri_pheno_ft256/training/lightm_unet_agri_pheno_ft256/training_log.csv"
+}

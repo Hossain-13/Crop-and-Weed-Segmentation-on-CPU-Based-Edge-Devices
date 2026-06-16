@@ -1,0 +1,64 @@
+experiment_name: proposed_tradeoff_fusion_j_h1micro_nomamba_phenobench_3class_ft256
+
+dataset:
+  dataset_config: phenobench_3class
+  result_name: phenobench_3class/proposed/proposed_tradeoff_fusion_j_h1micro_nomamba_ft256
+
+models:
+  - model: proposed_tradeoff_fusion
+    model_id: proposed_tradeoff_fusion_j_h1micro_nomamba_ft256
+    pretrained: false
+    model_kwargs:
+      variant: j_h1micro_nomamba
+      stem_channels: [16, 32, 48]
+      context_channels: [72, 104, 144]
+      detail_depth: 2
+      boundary_depth: 2
+      context_depths: [1, 1, 1]
+      mamba_kernel: 7
+      mamba_expansion: 1.0
+      dropout: 0.03
+      h2_refine_depth: 1
+      h1_refine_depth: 1
+
+training:
+  device: cuda
+  cuda_device: 0
+  epochs: 150
+  patience: 30
+  height: 256
+  width: 256
+  lr: 1e-3
+  encoder_lr: 1e-3
+  weight_decay: 1e-2
+  scheduler: cosine
+  warmup_epochs: 3
+  freeze_encoder_epochs: 0
+  loss: paper_dice_ce
+  label_smoothing: 0.0
+  focal_weight: 0.0
+  grad_clip: 1.0
+  save_best_metric: foreground_mIoU
+  min_delta: 1e-3
+  class_weight_clip_max: 20.0
+  foreground_sampler: true
+  foreground_sampler_max_weight: 5.0
+  repeat_factor: 2
+  augment: true
+  strict_augment: false
+  ema: false
+  ema_decay: 0.999
+  amp: true
+  amp_dtype: float16
+  channels_last: true
+  torch_compile: false
+  num_workers: 8
+  threads: 8
+  pretrained: false
+
+safe_sweep:
+  batch_sizes: [16, 12, 8, 6, 4, 2, 1]
+  effective_batch_size: 16
+  resume_last: true
+  skip_done: true
+  stop_on_failure: false

@@ -1,0 +1,2 @@
+model,base_model,model_id,model_kwargs,dataset_config_name,dataset_name,class_mode,result_name,parameters,trainable_parameters,estimated_size_mb,input_shape,output_shape,correct_logits_shape
+pidnet_s,pidnet_s,pidnet_s,{},weedsgalore_3class,weedsgalore,3class,raspberry_eval/weedsgalore_3class/rpi5_16gb_proxy/pidnet_s,3093284,3093284,11.8,"(1, 5, 608, 608)","(1, 3, 608, 608)",True

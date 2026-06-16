@@ -1,0 +1,169 @@
+{
+  "timestamp": "2026-06-07T22:33:08",
+  "git_commit": "92a242c95b8becf7eacc9d237beeecf62d502c55",
+  "command_line": [
+    "benchmark/benchmark_latency_cpu.py",
+    "--model",
+    "milioto_bonnet_agri",
+    "--model-id",
+    "milioto_bonnet_agri_pheno_ft256_no_cues",
+    "--dataset-config",
+    "phenobench_3class",
+    "--result-name",
+    "phenobench_3class/baselines/milioto_bonnet_agri_pheno_ft256_no_cues",
+    "--height",
+    "256",
+    "--width",
+    "256",
+    "--batch-size",
+    "1",
+    "--checkpoint",
+    "checkpoints/phenobench_3class/baselines/milioto_bonnet_agri_pheno_ft256_no_cues/milioto_bonnet_agri_pheno_ft256_no_cues/best.pth",
+    "--output-dir",
+    "results/phenobench_3class/baselines/milioto_bonnet_agri_pheno_ft256_no_cues/latency_cpu",
+    "--model-kwargs",
+    "{\"use_background_cues\": false, \"use_multispectral_indices\": false}",
+    "--device",
+    "cpu",
+    "--threads",
+    "8",
+    "--warmup",
+    "30",
+    "--runs",
+    "100"
+  ],
+  "python_version": "3.12.13 (main, Jun  2 2026, 22:27:15) [Clang 22.1.3 ]",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "torch_version": "2.6.0+cu124",
+  "torch_cuda_version": "12.4",
+  "cuda_available": true,
+  "cuda_device_index": 0,
+  "cuda_device_name": "NVIDIA GeForce GTX 1650 SUPER",
+  "cuda_device_capability": [
+    7,
+    5
+  ],
+  "script": "benchmark_latency_cpu.py",
+  "dataset_config_name": "phenobench_3class",
+  "dataset_name": "phenobench",
+  "class_mode": "3class",
+  "result_name": "phenobench_3class/baselines/milioto_bonnet_agri_pheno_ft256_no_cues",
+  "dataset_config": {
+    "dataset_config_name": "phenobench_3class",
+    "dataset_name": "phenobench",
+    "class_mode": "3class",
+    "result_name": "phenobench_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 3,
+    "band_order": [
+      "R",
+      "G",
+      "B"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "PhenoBench 3-class crop/weed/background setup with partial crop/weed labels merged into crop/weed.",
+    "source_note": "PhenoBench v1.10 semantics use background (0), crop (1), weed (2), partial crop (3), and partial weed (4). This collapsed mode maps partial crop to crop and partial weed to weed.",
+    "source_url": "https://www.phenobench.org/dataset.html",
+    "citation_url": "https://arxiv.org/abs/2306.04557",
+    "expected_folder_structure": "data/phenobench/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official train is split into project train/val by scripts/organize_raw_datasets.py.",
+      "Official val is used as project test because the official test split has no public masks.",
+      "Use phenobench_5class to preserve partial crop and partial weed as separate official classes."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "milioto_bonnet_agri",
+  "model_id": "milioto_bonnet_agri_pheno_ft256_no_cues",
+  "model_kwargs": {
+    "use_background_cues": false,
+    "use_multispectral_indices": false
+  },
+  "checkpoint": "checkpoints/phenobench_3class/baselines/milioto_bonnet_agri_pheno_ft256_no_cues/milioto_bonnet_agri_pheno_ft256_no_cues/best.pth",
+  "checkpoint_epoch": 82,
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 3,
+  "band_order": [
+    "R",
+    "G",
+    "B"
+  ],
+  "height": 256,
+  "width": 256,
+  "device": "cpu",
+  "output_dir": "results/phenobench_3class/baselines/milioto_bonnet_agri_pheno_ft256_no_cues/latency_cpu",
+  "summary": {
+    "model": "milioto_bonnet_agri_pheno_ft256_no_cues",
+    "base_model": "milioto_bonnet_agri",
+    "model_kwargs": "{\"use_background_cues\": false, \"use_multispectral_indices\": false}",
+    "dataset_config_name": "phenobench_3class",
+    "dataset_name": "phenobench",
+    "class_mode": "3class",
+    "result_name": "phenobench_3class/baselines/milioto_bonnet_agri_pheno_ft256_no_cues",
+    "device": "cpu",
+    "input_shape": "256x256x3",
+    "batch_size": 1,
+    "threads": 8,
+    "warmup": 30,
+    "runs": 100,
+    "mean_ms": 135.27084892000858,
+    "median_ms": 119.51213500015001,
+    "std_ms": 47.356770175674455,
+    "min_ms": 94.51110400004836,
+    "max_ms": 402.4969049996798,
+    "fps_mean": 7.392575769161785,
+    "fps_median": 8.367351148054922,
+    "cpu_model": "AMD Ryzen 5 2600 Six-Core Processor",
+    "p90_ms": 193.28540860024086,
+    "p95_ms": 219.81794765029002,
+    "p99_ms": 329.10518154017194
+  }
+}

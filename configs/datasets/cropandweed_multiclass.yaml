@@ -1,0 +1,28 @@
+dataset_config_name: cropandweed_multiclass
+dataset_name: cropandweed
+class_mode: multiclass
+result_name: cropandweed_multiclass
+task_type: multiclass_semantic_segmentation
+num_classes: 0
+class_names: []
+ignore_index: 255
+input_channels: 3
+band_order: ["R", "G", "B"]
+default_vis_channels: [0, 1, 2]
+image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_mode: integer
+label_mapping: null
+color_mapping: null
+weed_class_indices: []
+normalization_mode: per_image_minmax
+description: "CropAndWeed official multiclass/species setup. This config is a guarded scaffold until official class IDs are extracted from metadata."
+source_note: "CropAndWeed contains many crop and weed species. Preserve official class IDs only after reading the downloaded release metadata and filling num_classes/class_names/label_mapping."
+source_url: "https://github.com/cropandweed/cropandweed-dataset"
+citation_url: "https://openaccess.thecvf.com/content/WACV2023/papers/Steininger_The_CropAndWeed_Dataset_A_Multi-Modal_Learning_Approach_for_Efficient_Crop_WACV_2023_paper.pdf"
+expected_folder_structure: "data/cropandweed/{train,val,test}/{images,masks}"
+notes:
+  - "TODO: inspect the exact downloaded CropAndWeed release metadata before training."
+  - "Fill num_classes and class_names with official labels before using this config."
+  - "Do not use this config for training while num_classes is 0."
+requires_user_label_mapping: true

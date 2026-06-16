@@ -1,0 +1,20 @@
+data_root: data
+dataset_name: weedsgalore
+splits: [train, val, test]
+default_split: test
+input_channels: 5
+num_classes: 3
+class_schema: weedsgalore_3class_v1
+band_order: [R, G, B, RE, NIR]
+ignore_index: 255
+class_names:
+  - background
+  - crop
+  - weed
+raw_to_train_id:
+  0: 0
+  1: 1
+  2: 2
+  3: 2
+  4: 2
+  5: 2

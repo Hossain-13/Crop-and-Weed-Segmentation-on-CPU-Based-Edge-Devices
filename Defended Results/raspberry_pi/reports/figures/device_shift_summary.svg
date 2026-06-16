@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="1380" viewBox="0 0 1550 1380" role="img" aria-labelledby="title desc">
+  <title id="title">Local CPU vs Raspberry Pi Proxy Edge Evaluation Summary</title>
+  <desc id="desc">Visual comparison of KUNet local CPU latency versus Raspberry Pi 5 proxy latency, plus edge-profile rankings for WeedsGalore and PhenoBench.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8fb; }
+      .panel { fill: #ffffff; stroke: #d5d9e2; stroke-width: 2; rx: 16; }
+      .title { font: 38px sans-serif; font-weight: 800; fill: #111827; }
+      .subtitle { font: 23px sans-serif; fill: #4b5563; }
+      .h2 { font: 28px sans-serif; font-weight: 800; fill: #111827; }
+      .h3 { font: 22px sans-serif; font-weight: 800; fill: #111827; }
+      .text { font: 20px sans-serif; fill: #1f2937; }
+      .small { font: 17px sans-serif; fill: #374151; }
+      .tiny { font: 15px sans-serif; fill: #4b5563; }
+      .mono { font: 18px monospace; fill: #111827; }
+      .muted { fill: #6b7280; font: 17px sans-serif; }
+      .axis { stroke: #9ca3af; stroke-width: 2; }
+      .grid { stroke: #e5e7eb; stroke-width: 1; }
+      .local { fill: #2563eb; }
+      .proxy { fill: #f97316; }
+      .winner { fill: #16a34a; }
+      .baseline { fill: #64748b; }
+      .weak { fill: #cbd5e1; }
+      .callout { fill: #fff7ed; stroke: #f97316; stroke-width: 2; rx: 12; }
+      .good { fill: #ecfdf5; stroke: #16a34a; stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1550" height="1380"/>
+  <text class="title" x="55" y="70">Device Shift: Lab CPU Benchmark vs Raspberry Pi 5 Proxy</text>
+  <text class="subtitle" x="55" y="108">Same checkpoints and same 608x608 input. Accuracy stays stable; latency changes with the CPU profile.</text>
+
+  <rect class="panel" x="50" y="145" width="1450" height="220"/>
+  <text class="h2" x="85" y="195">What changed?</text>
+  <text class="text" x="85" y="238">Local CPU benchmark: previous saved CPU runs on the lab workstation, often using 8, 16, or 32 threads.</text>
+  <text class="text" x="85" y="274">Raspberry Pi proxy: CPU-only, batch size 1, four inference threads, CUDA disabled, outputs isolated under raspberry_eval/.</text>
+  <text class="text" x="85" y="310">Important: this is an x86 CPU-constrained proxy, not real ARM Raspberry Pi silicon.</text>
+  <rect class="good" x="1075" y="180" width="360" height="130"/>
+  <text class="h3" x="1100" y="220">Main interpretation</text>
+  <text class="small" x="1100" y="255">KUNet keeps the best IoU/latency</text>
+  <text class="small" x="1100" y="283">tradeoff even when constrained.</text>
+
+  <rect class="panel" x="50" y="400" width="700" height="385"/>
+  <text class="h2" x="85" y="450">Best Model Latency Shift</text>
+  <text class="small" x="85" y="480">Model: kunet_resnet18_bottleneck_d1</text>
+  <line class="axis" x1="125" y1="710" x2="685" y2="710"/>
+  <line class="grid" x1="125" y1="560" x2="685" y2="560"/>
+  <text class="tiny" x="90" y="565">150 ms</text>
+  <line class="grid" x1="125" y1="610" x2="685" y2="610"/>
+  <text class="tiny" x="98" y="615">100</text>
+  <line class="grid" x1="125" y1="660" x2="685" y2="660"/>
+  <text class="tiny" x="108" y="665">50</text>
+
+  <rect class="local" x="190" y="617.1" width="70" height="92.9"/>
+  <rect class="proxy" x="270" y="578.3" width="70" height="131.7"/>
+  <text class="small" x="165" y="742">WeedsGalore</text>
+  <text class="tiny" x="190" y="604">92.9</text>
+  <text class="tiny" x="270" y="565">131.7</text>
+  <text class="tiny" x="214" y="768">1.42x slower</text>
+
+  <rect class="local" x="470" y="615.2" width="70" height="94.8"/>
+  <rect class="proxy" x="550" y="581.7" width="70" height="128.3"/>
+  <text class="small" x="460" y="742">PhenoBench</text>
+  <text class="tiny" x="470" y="602">94.8</text>
+  <text class="tiny" x="550" y="568">128.3</text>
+  <text class="tiny" x="498" y="768">1.35x slower</text>
+
+  <rect class="local" x="140" y="505" width="18" height="18"/>
+  <text class="small" x="165" y="520">Local saved CPU result</text>
+  <rect class="proxy" x="390" y="505" width="18" height="18"/>
+  <text class="small" x="415" y="520">Pi 5 proxy, 4 threads</text>
+
+  <rect class="panel" x="800" y="400" width="700" height="385"/>
+  <text class="h2" x="835" y="450">Accuracy Is Stable Across Device Profiles</text>
+  <text class="small" x="835" y="485">Changing CPU implementation changes inference time, not the learned mask quality.</text>
+  <rect class="good" x="840" y="525" width="285" height="120"/>
+  <text class="h3" x="865" y="565">WeedsGalore</text>
+  <text class="text" x="865" y="600">Foreground mIoU: 0.7016</text>
+  <text class="text" x="865" y="630">Weed IoU: 0.7239</text>
+  <rect class="good" x="1170" y="525" width="285" height="120"/>
+  <text class="h3" x="1195" y="565">PhenoBench</text>
+  <text class="text" x="1195" y="600">Foreground mIoU: 0.7878</text>
+  <text class="text" x="1195" y="630">Weed IoU: 0.6467</text>
+  <rect class="callout" x="840" y="680" width="615" height="70"/>
+  <text class="small" x="865" y="710">The Pi proxy ranking is therefore mostly an accuracy-vs-latency question.</text>
+  <text class="small" x="865" y="738">Fast models only win if they preserve crop/weed IoU.</text>
+
+  <rect class="panel" x="50" y="820" width="700" height="500"/>
+  <text class="h2" x="85" y="870">WeedsGalore: Pi 5 Proxy Ranking</text>
+  <text class="small" x="85" y="900">Score combines foreground mIoU, weed IoU, and latency.</text>
+  <text class="tiny" x="85" y="935">KUNet</text>
+  <rect class="winner" x="260" y="915" width="408.7" height="26"/>
+  <text class="tiny" x="680" y="935">0.908</text>
+  <text class="tiny" x="85" y="975">U-Net ResNet34</text>
+  <rect class="baseline" x="260" y="955" width="350.6" height="26"/>
+  <text class="tiny" x="622" y="975">0.779</text>
+  <text class="tiny" x="85" y="1015">U-Net MobileNetV2</text>
+  <rect class="baseline" x="260" y="995" width="341.7" height="26"/>
+  <text class="tiny" x="613" y="1015">0.759</text>
+  <text class="tiny" x="85" y="1055">MambaOut Tiny</text>
+  <rect class="baseline" x="260" y="1035" width="306.5" height="26"/>
+  <text class="tiny" x="578" y="1055">0.681</text>
+  <text class="tiny" x="85" y="1095">MambaOut Femto</text>
+  <rect class="baseline" x="260" y="1075" width="284.3" height="26"/>
+  <text class="tiny" x="556" y="1095">0.632</text>
+  <line class="grid" x1="260" y1="1130" x2="710" y2="1130"/>
+  <text class="small" x="85" y="1170">Fastest was PIDNet-S at 18.95 ms, but it had weed IoU 0.0.</text>
+  <text class="small" x="85" y="1205">KUNet was slower than MobileNetV2 but much more accurate.</text>
+  <text class="mono" x="85" y="1250">KUNet: 131.7 ms, 7.59 FPS, weed IoU 0.7239</text>
+
+  <rect class="panel" x="800" y="820" width="700" height="500"/>
+  <text class="h2" x="835" y="870">PhenoBench: Pi 5 Proxy Ranking</text>
+  <text class="small" x="835" y="900">Only models with available PhenoBench checkpoints were evaluated.</text>
+  <text class="tiny" x="835" y="935">KUNet</text>
+  <rect class="winner" x="1010" y="915" width="411.8" height="26"/>
+  <text class="tiny" x="1432" y="935">0.915</text>
+  <text class="tiny" x="835" y="975">U-Net MobileNetV2</text>
+  <rect class="baseline" x="1010" y="955" width="217.8" height="26"/>
+  <text class="tiny" x="1238" y="975">0.484</text>
+  <text class="tiny" x="835" y="1015">U-Net ResNet34</text>
+  <rect class="baseline" x="1010" y="995" width="205.3" height="26"/>
+  <text class="tiny" x="1226" y="1015">0.456</text>
+  <text class="tiny" x="835" y="1055">MambaOut Femto</text>
+  <rect class="baseline" x="1010" y="1035" width="202.6" height="26"/>
+  <text class="tiny" x="1224" y="1055">0.450</text>
+  <text class="tiny" x="835" y="1095">MambaOut Tiny</text>
+  <rect class="baseline" x="1010" y="1075" width="146.8" height="26"/>
+  <text class="tiny" x="1168" y="1095">0.326</text>
+  <line class="grid" x1="1010" y1="1130" x2="1460" y2="1130"/>
+  <text class="small" x="835" y="1170">AgriMambaLite-XS was fastest at 40.60 ms but collapsed on accuracy.</text>
+  <text class="small" x="835" y="1205">KUNet is slower than small models but dominates weed IoU.</text>
+  <text class="mono" x="835" y="1250">KUNet: 128.3 ms, 7.79 FPS, weed IoU 0.6467</text>
+</svg>

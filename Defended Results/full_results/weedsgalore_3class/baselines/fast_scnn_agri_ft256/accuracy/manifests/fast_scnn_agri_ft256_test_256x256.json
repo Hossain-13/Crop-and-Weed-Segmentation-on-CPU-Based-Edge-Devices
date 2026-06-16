@@ -1,0 +1,206 @@
+{
+  "timestamp": "2026-06-05T04:58:45",
+  "git_commit": "62fe9f772af29399a4e0ed5e874802ab01d6c408",
+  "command_line": [
+    "benchmark/evaluate_accuracy.py",
+    "--model",
+    "fast_scnn_agri",
+    "--model-id",
+    "fast_scnn_agri_ft256",
+    "--dataset-config",
+    "weedsgalore_3class",
+    "--result-name",
+    "weedsgalore_3class/experiments/fast_scnn_agri_ft256",
+    "--height",
+    "256",
+    "--width",
+    "256",
+    "--threads",
+    "8",
+    "--batch-size",
+    "1",
+    "--model-kwargs",
+    "{\"classifier_channels\": 128, \"downsample_channels\": [32, 48, 64], \"dropout\": 0.1, \"expansion\": 6, \"fusion_channels\": 128, \"global_channels\": [64, 96, 128], \"global_repeats\": [3, 3, 3]}",
+    "--checkpoint",
+    "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/fast_scnn_agri_ft256/fast_scnn_agri_ft256/best.pth",
+    "--device",
+    "cuda",
+    "--cuda-device",
+    "0",
+    "--split",
+    "test"
+  ],
+  "python_version": "3.12.13 | packaged by conda-forge | (main, Mar  5 2026, 16:50:00) [GCC 14.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch_version": "2.12.0+cu130",
+  "torch_cuda_version": "13.0",
+  "cuda_available": true,
+  "cuda_device_index": 0,
+  "cuda_device_name": "NVIDIA GeForce RTX 5090",
+  "cuda_device_capability": [
+    12,
+    0
+  ],
+  "script": "evaluate_accuracy.py",
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/fast_scnn_agri_ft256",
+  "dataset_config": {
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 5,
+    "band_order": [
+      "R",
+      "G",
+      "B",
+      "RE",
+      "NIR"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "WeedsGalore 3-class crop/weed/background setup.",
+    "source_note": "Confirmed from the official WeedsGalore release and paper: maize/crop plus four weed classes are available; this mode merges all weed species into one weed class.",
+    "source_url": "https://github.com/GFZ/weedsgalore",
+    "citation_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Celikkan_WeedsGalore_A_Multispectral_and_Multitemporal_UAV-Based_Dataset_for_Crop_and_WACV_2025_paper.pdf",
+    "expected_folder_structure": "data/weedsgalore/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official release layout may use semantics/ instead of masks/; the loader accepts masks, semantics, or label_index.",
+      "Raw classes 2,3,4,5 are merged into class 2 weed."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "fast_scnn_agri",
+  "model_id": "fast_scnn_agri_ft256",
+  "model_kwargs": {
+    "classifier_channels": 128,
+    "downsample_channels": [
+      32,
+      48,
+      64
+    ],
+    "dropout": 0.1,
+    "expansion": 6,
+    "fusion_channels": 128,
+    "global_channels": [
+      64,
+      96,
+      128
+    ],
+    "global_repeats": [
+      3,
+      3,
+      3
+    ]
+  },
+  "logit_biases": null,
+  "checkpoint": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/fast_scnn_agri_ft256/fast_scnn_agri_ft256/best.pth",
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 5,
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "RE",
+    "NIR"
+  ],
+  "height": 256,
+  "width": 256,
+  "device": "cuda",
+  "output_dir": "results/weedsgalore_3class/experiments/fast_scnn_agri_ft256/accuracy",
+  "summary": {
+    "model": "fast_scnn_agri_ft256",
+    "split": "test",
+    "images": 26,
+    "mIoU": 0.6520679598960902,
+    "mean_dice": 0.7693536051643797,
+    "foreground_mIoU": 0.5020634061625373,
+    "foreground_mean_dice": 0.666305264471754,
+    "pixel_accuracy": 0.9510081364558294,
+    "mean_accuracy": 0.8514194600437198,
+    "weed_macro_iou": 0.56297240828366,
+    "weed_macro_dice": 0.720386879896203,
+    "iou_0_background": 0.9520770673631963,
+    "dice_0_background": 0.9754502865496307,
+    "background_iou": 0.9520770673631963,
+    "background_dice": 0.9754502865496307,
+    "iou_1_crop": 0.4411544040414145,
+    "dice_1_crop": 0.6122236490473051,
+    "crop_iou": 0.4411544040414145,
+    "crop_dice": 0.6122236490473051,
+    "iou_2_weed": 0.56297240828366,
+    "dice_2_weed": 0.720386879896203,
+    "weed_iou": 0.56297240828366,
+    "weed_dice": 0.720386879896203,
+    "pred_dominant_class": 0,
+    "pred_dominant_fraction": 0.9028748732346755,
+    "pred_frac_0_background": 0.9028748732346755,
+    "pred_frac_1_crop": 0.030887310321514424,
+    "pred_frac_2_weed": 0.06623781644381009,
+    "target_dominant_class": 0,
+    "target_dominant_fraction": 0.9269819993239182,
+    "target_frac_0_background": 0.9269819993239182,
+    "target_frac_1_crop": 0.019841707669771634,
+    "target_frac_2_weed": 0.0531762930063101,
+    "class_schema": "weedsgalore_3class",
+    "base_model": "fast_scnn_agri",
+    "model_kwargs": "{\"classifier_channels\": 128, \"downsample_channels\": [32, 48, 64], \"dropout\": 0.1, \"expansion\": 6, \"fusion_channels\": 128, \"global_channels\": [64, 96, 128], \"global_repeats\": [3, 3, 3]}",
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class/experiments/fast_scnn_agri_ft256",
+    "num_classes": 3,
+    "class_names": "background,crop,weed"
+  }
+}

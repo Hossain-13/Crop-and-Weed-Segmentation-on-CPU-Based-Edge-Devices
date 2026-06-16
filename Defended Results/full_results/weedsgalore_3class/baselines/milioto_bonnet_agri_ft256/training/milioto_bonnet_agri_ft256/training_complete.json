@@ -1,0 +1,42 @@
+{
+  "completed": true,
+  "model": "milioto_bonnet_agri_ft256",
+  "base_model": "milioto_bonnet_agri",
+  "model_kwargs": {
+    "channels": [
+      32,
+      48,
+      64,
+      96
+    ],
+    "decoder_depths": [
+      1,
+      1,
+      1
+    ],
+    "dropout": 0.05,
+    "encoder_depths": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "use_background_cues": false,
+    "use_multispectral_indices": false
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/milioto_bonnet_agri_ft256",
+  "final_epoch": 127,
+  "target_epochs": 150,
+  "next_epoch": 128,
+  "early_stopped": true,
+  "best_score": 0.6644233206516569,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/milioto_bonnet_agri_ft256/milioto_bonnet_agri_ft256/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/milioto_bonnet_agri_ft256/milioto_bonnet_agri_ft256/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/experiments/milioto_bonnet_agri_ft256/training/milioto_bonnet_agri_ft256/training_log.csv"
+}

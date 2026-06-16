@@ -1,0 +1,52 @@
+experiment_name: frontiers_attention_lite_weedsgalore_3class_ft256
+
+dataset:
+  dataset_config: weedsgalore_3class
+  result_name: weedsgalore_3class/baselines/frontiers_attention_lite_ft256
+
+models:
+  - model: frontiers_attention_lite
+    model_id: frontiers_attention_lite_ft256
+    pretrained: false
+
+training:
+  device: cuda
+  cuda_device: 0
+  epochs: 150
+  patience: 30
+  height: 256
+  width: 256
+  lr: 1e-3
+  encoder_lr: 1e-3
+  weight_decay: 1e-2
+  scheduler: cosine
+  warmup_epochs: 3
+  freeze_encoder_epochs: 0
+  loss: paper_dice_ce
+  label_smoothing: 0.0
+  focal_weight: 0.0
+  grad_clip: 1.0
+  save_best_metric: foreground_mIoU
+  min_delta: 1e-3
+  class_weight_clip_max: 20.0
+  foreground_sampler: true
+  foreground_sampler_max_weight: 5.0
+  repeat_factor: 2
+  augment: true
+  strict_augment: false
+  ema: false
+  ema_decay: 0.999
+  amp: true
+  amp_dtype: bfloat16
+  channels_last: true
+  torch_compile: false
+  num_workers: 8
+  threads: 8
+  pretrained: false
+
+safe_sweep:
+  batch_sizes: [32, 24, 16, 12, 8, 4]
+  effective_batch_size: 32
+  resume_last: true
+  skip_done: true
+  stop_on_failure: false

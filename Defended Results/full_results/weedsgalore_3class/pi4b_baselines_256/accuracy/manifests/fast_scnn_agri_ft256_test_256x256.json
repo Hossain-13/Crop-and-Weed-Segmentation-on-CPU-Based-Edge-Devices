@@ -1,0 +1,200 @@
+{
+  "timestamp": "2026-06-05T11:02:51",
+  "git_commit": "unknown",
+  "command_line": [
+    "benchmark/evaluate_accuracy.py",
+    "--model",
+    "fast_scnn_agri",
+    "--model-id",
+    "fast_scnn_agri_ft256",
+    "--dataset-config",
+    "weedsgalore_3class",
+    "--result-name",
+    "weedsgalore_3class/pi4b_baselines_256",
+    "--height",
+    "256",
+    "--width",
+    "256",
+    "--threads",
+    "4",
+    "--batch-size",
+    "1",
+    "--model-kwargs",
+    "{\"classifier_channels\": 128, \"downsample_channels\": [32, 48, 64], \"dropout\": 0.1, \"expansion\": 6, \"fusion_channels\": 128, \"global_channels\": [64, 96, 128], \"global_repeats\": [3, 3, 3]}",
+    "--checkpoint",
+    "/home/nszarif/thesis_reworked/Thesis reworked/checkpoints/weedsgalore_3class/baselines/fast_scnn_agri_ft256/fast_scnn_agri_ft256/best.pth",
+    "--device",
+    "cpu",
+    "--cuda-device",
+    "0",
+    "--split",
+    "test"
+  ],
+  "python_version": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "platform": "Linux-6.18.33+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "torch_version": "2.12.0+cpu",
+  "torch_cuda_version": null,
+  "cuda_available": false,
+  "script": "evaluate_accuracy.py",
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/pi4b_baselines_256",
+  "dataset_config": {
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 5,
+    "band_order": [
+      "R",
+      "G",
+      "B",
+      "RE",
+      "NIR"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "WeedsGalore 3-class crop/weed/background setup.",
+    "source_note": "Confirmed from the official WeedsGalore release and paper: maize/crop plus four weed classes are available; this mode merges all weed species into one weed class.",
+    "source_url": "https://github.com/GFZ/weedsgalore",
+    "citation_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Celikkan_WeedsGalore_A_Multispectral_and_Multitemporal_UAV-Based_Dataset_for_Crop_and_WACV_2025_paper.pdf",
+    "expected_folder_structure": "data/weedsgalore/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official release layout may use semantics/ instead of masks/; the loader accepts masks, semantics, or label_index.",
+      "Raw classes 2,3,4,5 are merged into class 2 weed."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "fast_scnn_agri",
+  "model_id": "fast_scnn_agri_ft256",
+  "model_kwargs": {
+    "classifier_channels": 128,
+    "downsample_channels": [
+      32,
+      48,
+      64
+    ],
+    "dropout": 0.1,
+    "expansion": 6,
+    "fusion_channels": 128,
+    "global_channels": [
+      64,
+      96,
+      128
+    ],
+    "global_repeats": [
+      3,
+      3,
+      3
+    ]
+  },
+  "logit_biases": null,
+  "checkpoint": "/home/nszarif/thesis_reworked/Thesis reworked/checkpoints/weedsgalore_3class/baselines/fast_scnn_agri_ft256/fast_scnn_agri_ft256/best.pth",
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 5,
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "RE",
+    "NIR"
+  ],
+  "height": 256,
+  "width": 256,
+  "device": "cpu",
+  "output_dir": "results/weedsgalore_3class/pi4b_baselines_256/accuracy",
+  "summary": {
+    "model": "fast_scnn_agri_ft256",
+    "split": "test",
+    "images": 26,
+    "mIoU": 0.6519905871361319,
+    "mean_dice": 0.7692789654746154,
+    "foreground_mIoU": 0.5019351385545558,
+    "foreground_mean_dice": 0.6661868973898891,
+    "pixel_accuracy": 0.951016352726863,
+    "mean_accuracy": 0.8511935687051353,
+    "weed_macro_iou": 0.5629008348886687,
+    "weed_macro_dice": 0.7203282797257783,
+    "iou_0_background": 0.952101484299284,
+    "dice_0_background": 0.9754631016440678,
+    "background_iou": 0.952101484299284,
+    "background_dice": 0.9754631016440678,
+    "iou_1_crop": 0.44096944222044304,
+    "dice_1_crop": 0.612045515054,
+    "crop_iou": 0.44096944222044304,
+    "crop_dice": 0.612045515054,
+    "iou_2_weed": 0.5629008348886687,
+    "dice_2_weed": 0.7203282797257783,
+    "weed_iou": 0.5629008348886687,
+    "weed_dice": 0.7203282797257783,
+    "pred_dominant_class": 0,
+    "pred_dominant_fraction": 0.9028977614182693,
+    "pred_frac_0_background": 0.9028977614182693,
+    "pred_frac_1_crop": 0.030857966496394232,
+    "pred_frac_2_weed": 0.06624427208533654,
+    "target_dominant_class": 0,
+    "target_dominant_fraction": 0.9269819993239182,
+    "target_frac_0_background": 0.9269819993239182,
+    "target_frac_1_crop": 0.019841707669771634,
+    "target_frac_2_weed": 0.0531762930063101,
+    "class_schema": "weedsgalore_3class",
+    "base_model": "fast_scnn_agri",
+    "model_kwargs": "{\"classifier_channels\": 128, \"downsample_channels\": [32, 48, 64], \"dropout\": 0.1, \"expansion\": 6, \"fusion_channels\": 128, \"global_channels\": [64, 96, 128], \"global_repeats\": [3, 3, 3]}",
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class/pi4b_baselines_256",
+    "num_classes": 3,
+    "class_names": "background,crop,weed"
+  }
+}

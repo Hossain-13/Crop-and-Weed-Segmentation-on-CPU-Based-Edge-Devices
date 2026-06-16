@@ -1,0 +1,177 @@
+{
+  "timestamp": "2026-06-05T10:43:03",
+  "git_commit": "unknown",
+  "command_line": [
+    "benchmark/benchmark_latency_cpu.py",
+    "--model",
+    "hctnet_agri",
+    "--model-id",
+    "hctnet_agri_ft256",
+    "--dataset-config",
+    "weedsgalore_3class",
+    "--result-name",
+    "weedsgalore_3class/pi4b_baselines_256",
+    "--height",
+    "256",
+    "--width",
+    "256",
+    "--threads",
+    "4",
+    "--batch-size",
+    "1",
+    "--model-kwargs",
+    "{\"channels\": [16, 24, 32, 48, 64], \"decoder_channels\": 48, \"dropout\": 0.05, \"embed_dim\": 64, \"mlp_ratio\": 2.0, \"sr_ratio\": 2, \"transformer_depth\": 1, \"transformer_heads\": 2}",
+    "--checkpoint",
+    "/home/nszarif/thesis_reworked/Thesis reworked/checkpoints/weedsgalore_3class/baselines/hctnet_agri_ft256/hctnet_agri_ft256/best.pth",
+    "--device",
+    "cpu",
+    "--warmup",
+    "20",
+    "--runs",
+    "80"
+  ],
+  "python_version": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "platform": "Linux-6.18.33+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "torch_version": "2.12.0+cpu",
+  "torch_cuda_version": null,
+  "cuda_available": false,
+  "script": "benchmark_latency_cpu.py",
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/pi4b_baselines_256",
+  "dataset_config": {
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 5,
+    "band_order": [
+      "R",
+      "G",
+      "B",
+      "RE",
+      "NIR"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "WeedsGalore 3-class crop/weed/background setup.",
+    "source_note": "Confirmed from the official WeedsGalore release and paper: maize/crop plus four weed classes are available; this mode merges all weed species into one weed class.",
+    "source_url": "https://github.com/GFZ/weedsgalore",
+    "citation_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Celikkan_WeedsGalore_A_Multispectral_and_Multitemporal_UAV-Based_Dataset_for_Crop_and_WACV_2025_paper.pdf",
+    "expected_folder_structure": "data/weedsgalore/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official release layout may use semantics/ instead of masks/; the loader accepts masks, semantics, or label_index.",
+      "Raw classes 2,3,4,5 are merged into class 2 weed."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "hctnet_agri",
+  "model_id": "hctnet_agri_ft256",
+  "model_kwargs": {
+    "channels": [
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "decoder_channels": 48,
+    "dropout": 0.05,
+    "embed_dim": 64,
+    "mlp_ratio": 2.0,
+    "sr_ratio": 2,
+    "transformer_depth": 1,
+    "transformer_heads": 2
+  },
+  "checkpoint": "/home/nszarif/thesis_reworked/Thesis reworked/checkpoints/weedsgalore_3class/baselines/hctnet_agri_ft256/hctnet_agri_ft256/best.pth",
+  "checkpoint_epoch": 138,
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 5,
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "RE",
+    "NIR"
+  ],
+  "height": 256,
+  "width": 256,
+  "device": "cpu",
+  "output_dir": "results/weedsgalore_3class/pi4b_baselines_256/latency",
+  "summary": {
+    "model": "hctnet_agri_ft256",
+    "base_model": "hctnet_agri",
+    "model_kwargs": "{\"channels\": [16, 24, 32, 48, 64], \"decoder_channels\": 48, \"dropout\": 0.05, \"embed_dim\": 64, \"mlp_ratio\": 2.0, \"sr_ratio\": 2, \"transformer_depth\": 1, \"transformer_heads\": 2}",
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class/pi4b_baselines_256",
+    "device": "cpu",
+    "input_shape": "256x256x5",
+    "batch_size": 1,
+    "threads": 4,
+    "warmup": 20,
+    "runs": 80,
+    "mean_ms": 821.7957347376796,
+    "median_ms": 814.7043235003366,
+    "std_ms": 29.328883671165713,
+    "min_ms": 784.724046010524,
+    "max_ms": 919.1748980083503,
+    "fps_mean": 1.2168473961710253,
+    "fps_median": 1.2274391716783208,
+    "cpu_model": "Unknown CPU",
+    "p90_ms": 851.3669665029739,
+    "p95_ms": 896.7070718368632,
+    "p99_ms": 917.0481832372025
+  }
+}

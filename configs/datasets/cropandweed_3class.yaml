@@ -1,0 +1,30 @@
+dataset_config_name: cropandweed_3class
+dataset_name: cropandweed
+class_mode: 3class
+result_name: cropandweed_3class
+task_type: multiclass_semantic_segmentation
+num_classes: 3
+class_names: ["background", "crop", "weed"]
+ignore_index: 255
+input_channels: 3
+band_order: ["R", "G", "B"]
+default_vis_channels: [0, 1, 2]
+image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_mode: integer
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+color_mapping: null
+weed_class_indices: [2]
+normalization_mode: per_image_minmax
+description: "CropAndWeed 3-class crop/weed/background setup prepared from the official CropOrWeed2 mapped variant."
+source_note: "CropAndWeed provides an official CropOrWeed2 target in cnw/utilities/datasets.py. The organizer remaps CropOrWeed2 masks from crop=0, weed=1, background/unmapped=2 into project ids background=0, crop=1, weed=2."
+source_url: "https://github.com/cropandweed/cropandweed-dataset"
+citation_url: "https://openaccess.thecvf.com/content/WACV2023/papers/Steininger_The_CropAndWeed_Dataset_A_Multi-Modal_Learning_Approach_for_Efficient_Crop_WACV_2023_paper.pdf"
+expected_folder_structure: "data/cropandweed/{train,val,test}/{images,masks}"
+notes:
+  - "Run scripts/organize_raw_datasets.py cropandweed against the official CropAndWeed checkout before training."
+  - "The split is deterministic because the release does not provide train/val/test folders in the project layout."
+requires_user_label_mapping: false

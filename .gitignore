@@ -1,0 +1,24 @@
+# Datasets and trained weights are not tracked. Prepare data and train locally.
+# The folders themselves are kept (via .gitkeep) so they exist after cloning.
+data/*
+!data/.gitkeep
+data_raw/
+checkpoints/*
+!checkpoints/.gitkeep
+
+# Results are produced by your own runs.
+results/*
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor noise
+*Zone.Identifier
+.DS_Store
+*.log

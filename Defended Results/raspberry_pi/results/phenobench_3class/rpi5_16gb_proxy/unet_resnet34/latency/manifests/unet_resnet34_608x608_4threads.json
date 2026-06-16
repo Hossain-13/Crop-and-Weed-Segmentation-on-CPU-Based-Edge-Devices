@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-05-21T17:25:52",
+  "git_commit": "68e153d1b0cecadf691d1ac5a8fe7f0902f4cd95",
+  "command_line": [
+    "benchmark/benchmark_latency_cpu.py",
+    "--dataset-config",
+    "phenobench_3class",
+    "--result-name",
+    "raspberry_eval/phenobench_3class/rpi5_16gb_proxy/unet_resnet34",
+    "--model",
+    "unet_resnet34",
+    "--model-id",
+    "unet_resnet34",
+    "--height",
+    "608",
+    "--width",
+    "608",
+    "--checkpoint",
+    "checkpoints/phenobench_3class/baselines/reference_benchmarks/unet_resnet34/best.pth",
+    "--device",
+    "cpu",
+    "--threads",
+    "4",
+    "--interop-threads",
+    "4",
+    "--batch-size",
+    "1",
+    "--warmup",
+    "30",
+    "--runs",
+    "100",
+    "--repeat",
+    "1",
+    "--output-dir",
+    "raspberry_eval/results/phenobench_3class/rpi5_16gb_proxy/unet_resnet34/latency"
+  ],
+  "python_version": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:42:22) [GCC 14.3.0]",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "torch_version": "2.5.1",
+  "torch_cuda_version": null,
+  "cuda_available": false,
+  "script": "benchmark_latency_cpu.py",
+  "dataset_config_name": "phenobench_3class",
+  "dataset_name": "phenobench",
+  "class_mode": "3class",
+  "result_name": "raspberry_eval/phenobench_3class/rpi5_16gb_proxy/unet_resnet34",
+  "dataset_config": {
+    "dataset_config_name": "phenobench_3class",
+    "dataset_name": "phenobench",
+    "class_mode": "3class",
+    "result_name": "phenobench_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 3,
+    "band_order": [
+      "R",
+      "G",
+      "B"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "PhenoBench 3-class crop/weed/background setup with partial crop/weed labels merged into crop/weed.",
+    "source_note": "PhenoBench v1.10 semantics use background (0), crop (1), weed (2), partial crop (3), and partial weed (4). This collapsed mode maps partial crop to crop and partial weed to weed.",
+    "source_url": "https://www.phenobench.org/dataset.html",
+    "citation_url": "https://arxiv.org/abs/2306.04557",
+    "expected_folder_structure": "data/phenobench/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official train is split into project train/val by scripts/organize_raw_datasets.py.",
+      "Official val is used as project test because the official test split has no public masks.",
+      "Use phenobench_5class to preserve partial crop and partial weed as separate official classes."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "unet_resnet34",
+  "model_id": "unet_resnet34",
+  "model_kwargs": {},
+  "checkpoint": "checkpoints/phenobench_3class/baselines/reference_benchmarks/unet_resnet34/best.pth",
+  "checkpoint_epoch": 106,
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 3,
+  "band_order": [
+    "R",
+    "G",
+    "B"
+  ],
+  "height": 608,
+  "width": 608,
+  "device": "cpu",
+  "output_dir": "raspberry_eval/results/phenobench_3class/rpi5_16gb_proxy/unet_resnet34/latency",
+  "summary": {
+    "model": "unet_resnet34",
+    "base_model": "unet_resnet34",
+    "model_kwargs": "{}",
+    "dataset_config_name": "phenobench_3class",
+    "dataset_name": "phenobench",
+    "class_mode": "3class",
+    "result_name": "raspberry_eval/phenobench_3class/rpi5_16gb_proxy/unet_resnet34",
+    "device": "cpu",
+    "input_shape": "608x608x3",
+    "batch_size": 1,
+    "threads": 4,
+    "warmup": 30,
+    "runs": 100,
+    "mean_ms": 137.3596475699742,
+    "median_ms": 136.67788550037585,
+    "std_ms": 2.405138778631475,
+    "min_ms": 133.81505599954835,
+    "max_ms": 146.96661500056507,
+    "fps_mean": 7.2801584576764204,
+    "fps_median": 7.31647256861645,
+    "cpu_model": "AMD Ryzen 9 9950X 16-Core Processor",
+    "p90_ms": 140.33339440020427,
+    "p95_ms": 141.74767130002692,
+    "p99_ms": 145.9438598601082
+  }
+}

@@ -1,0 +1,9 @@
+device: cpu
+batch_size: 1
+threads: 4
+warmup: 30
+runs: 100
+heights: [256, 384, 512]
+widths: [256, 384, 512]
+save_raw: true
+

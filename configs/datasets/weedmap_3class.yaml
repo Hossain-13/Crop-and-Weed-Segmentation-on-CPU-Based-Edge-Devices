@@ -1,0 +1,30 @@
+dataset_config_name: weedmap_3class
+dataset_name: weedmap
+class_mode: 3class
+result_name: weedmap_3class
+task_type: multiclass_semantic_segmentation
+num_classes: 3
+class_names: ["background", "crop", "weed"]
+ignore_index: 255
+input_channels: 5
+band_order: ["R", "G", "B", "RE", "NIR"]
+default_vis_channels: [0, 1, 2]
+image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_mode: integer
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+color_mapping: null
+weed_class_indices: [2]
+normalization_mode: per_image_minmax
+description: "WeedMap 3-class crop/weed/background setup. User must preprocess/download into expected folder layout."
+source_note: "WeedMap is a multispectral UAV crop/weed/background semantic segmentation dataset over sugar beet fields."
+source_url: "https://projects.asl.ethz.ch/datasets/doku.php?id=weedmap:remotesensing2018weedmap"
+citation_url: "https://arxiv.org/abs/1808.00100"
+expected_folder_structure: "data/weedmap/{train,val,test}/{images,masks}"
+notes:
+  - "Expected prepared masks must use 0 background, 1 crop, 2 weed."
+  - "If your downloaded masks use different IDs, edit label_mapping before training."
+requires_user_label_mapping: false

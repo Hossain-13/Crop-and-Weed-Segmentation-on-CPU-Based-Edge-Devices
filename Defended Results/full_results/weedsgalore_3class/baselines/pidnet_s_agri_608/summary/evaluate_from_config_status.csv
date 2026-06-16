@@ -1,0 +1,3 @@
+timestamp,experiment_name,dataset_config,result_name,model,model_id,step,status,detail
+2026-06-05T04:59:06,pidnet_s_agri_weedsgalore_3class_608,weedsgalore_3class,weedsgalore_3class/experiments/pidnet_s_agri_608,pidnet_s_agri,pidnet_s_agri_608,accuracy,ok,exit_code=0
+2026-06-05T04:59:09,pidnet_s_agri_weedsgalore_3class_608,weedsgalore_3class,weedsgalore_3class/experiments/pidnet_s_agri_608,pidnet_s_agri,pidnet_s_agri_608,latency,ok,exit_code=0

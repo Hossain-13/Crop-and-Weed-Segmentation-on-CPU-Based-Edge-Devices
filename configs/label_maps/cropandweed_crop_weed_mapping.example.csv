@@ -1,0 +1,4 @@
+raw_id,official_class_name,target_3class_id,target_3class_name,notes
+0,background,0,background,verify against official metadata
+,example_crop_species,1,crop,replace with official class id and name
+,example_weed_species,2,weed,replace with official class id and name

@@ -1,0 +1,41 @@
+{
+  "completed": true,
+  "model": "fast_scnn_agri_608",
+  "base_model": "fast_scnn_agri",
+  "model_kwargs": {
+    "classifier_channels": 128,
+    "downsample_channels": [
+      32,
+      48,
+      64
+    ],
+    "dropout": 0.1,
+    "expansion": 6,
+    "fusion_channels": 128,
+    "global_channels": [
+      64,
+      96,
+      128
+    ],
+    "global_repeats": [
+      3,
+      3,
+      3
+    ]
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/fast_scnn_agri_608",
+  "final_epoch": 106,
+  "target_epochs": 150,
+  "next_epoch": 107,
+  "early_stopped": true,
+  "best_score": 0.6077558777246714,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/fast_scnn_agri_608/fast_scnn_agri_608/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/fast_scnn_agri_608/fast_scnn_agri_608/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/experiments/fast_scnn_agri_608/training/fast_scnn_agri_608/training_log.csv"
+}

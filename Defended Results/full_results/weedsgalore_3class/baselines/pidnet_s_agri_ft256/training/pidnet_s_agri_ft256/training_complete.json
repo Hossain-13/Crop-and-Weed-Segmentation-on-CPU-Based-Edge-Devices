@@ -1,0 +1,37 @@
+{
+  "completed": true,
+  "model": "pidnet_s_agri_ft256",
+  "base_model": "pidnet_s_agri",
+  "model_kwargs": {
+    "base_channels": 32,
+    "boundary_depth": 2,
+    "context_channels": [
+      64,
+      128,
+      128
+    ],
+    "context_depths": [
+      2,
+      2,
+      2
+    ],
+    "detail_depth": 2,
+    "dropout": 0.05,
+    "spp_branch_channels": 32
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/pidnet_s_agri_ft256",
+  "final_epoch": 147,
+  "target_epochs": 150,
+  "next_epoch": 148,
+  "early_stopped": true,
+  "best_score": 0.5927164555727775,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/pidnet_s_agri_ft256/pidnet_s_agri_ft256/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/pidnet_s_agri_ft256/pidnet_s_agri_ft256/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/experiments/pidnet_s_agri_ft256/training/pidnet_s_agri_ft256/training_log.csv"
+}

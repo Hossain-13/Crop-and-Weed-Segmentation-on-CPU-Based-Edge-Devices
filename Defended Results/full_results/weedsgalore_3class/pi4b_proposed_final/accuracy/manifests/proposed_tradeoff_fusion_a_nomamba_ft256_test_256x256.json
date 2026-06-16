@@ -1,0 +1,202 @@
+{
+  "timestamp": "2026-06-05T10:20:47",
+  "git_commit": "unknown",
+  "command_line": [
+    "benchmark/evaluate_accuracy.py",
+    "--model",
+    "proposed_tradeoff_fusion",
+    "--model-id",
+    "proposed_tradeoff_fusion_a_nomamba_ft256",
+    "--dataset-config",
+    "weedsgalore_3class",
+    "--result-name",
+    "weedsgalore_3class/pi4b_proposed_final",
+    "--height",
+    "256",
+    "--width",
+    "256",
+    "--threads",
+    "4",
+    "--batch-size",
+    "1",
+    "--model-kwargs",
+    "{\"boundary_depth\": 2, \"context_channels\": [72, 104, 144], \"context_depths\": [1, 1, 1], \"detail_depth\": 2, \"dropout\": 0.03, \"mamba_expansion\": 1.0, \"mamba_kernel\": 7, \"stem_channels\": [16, 32, 48], \"variant\": \"a_nomamba\"}",
+    "--checkpoint",
+    "/home/nszarif/thesis_reworked/Thesis reworked/checkpoints/weedsgalore_3class/proposed/proposed_tradeoff_fusion_a_nomamba_ft256/proposed_tradeoff_fusion_a_nomamba_ft256/best.pth",
+    "--device",
+    "cpu",
+    "--cuda-device",
+    "0",
+    "--split",
+    "test"
+  ],
+  "python_version": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+  "platform": "Linux-6.18.33+rpt-rpi-v8-aarch64-with-glibc2.41",
+  "torch_version": "2.12.0+cpu",
+  "torch_cuda_version": null,
+  "cuda_available": false,
+  "script": "evaluate_accuracy.py",
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/pi4b_proposed_final",
+  "dataset_config": {
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class",
+    "task_type": "multiclass_semantic_segmentation",
+    "num_classes": 3,
+    "class_names": [
+      "background",
+      "crop",
+      "weed"
+    ],
+    "ignore_index": 255,
+    "input_channels": 5,
+    "band_order": [
+      "R",
+      "G",
+      "B",
+      "RE",
+      "NIR"
+    ],
+    "default_vis_channels": [
+      0,
+      1,
+      2
+    ],
+    "image_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_extensions": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".tif",
+      ".tiff",
+      ".npy"
+    ],
+    "mask_mode": "integer",
+    "label_mapping": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "color_mapping": null,
+    "weed_class_indices": [
+      2
+    ],
+    "normalization_mode": "per_image_minmax",
+    "description": "WeedsGalore 3-class crop/weed/background setup.",
+    "source_note": "Confirmed from the official WeedsGalore release and paper: maize/crop plus four weed classes are available; this mode merges all weed species into one weed class.",
+    "source_url": "https://github.com/GFZ/weedsgalore",
+    "citation_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Celikkan_WeedsGalore_A_Multispectral_and_Multitemporal_UAV-Based_Dataset_for_Crop_and_WACV_2025_paper.pdf",
+    "expected_folder_structure": "data/weedsgalore/{train,val,test}/{images,masks}",
+    "notes": [
+      "Official release layout may use semantics/ instead of masks/; the loader accepts masks, semantics, or label_index.",
+      "Raw classes 2,3,4,5 are merged into class 2 weed."
+    ],
+    "requires_user_label_mapping": false
+  },
+  "model": "proposed_tradeoff_fusion",
+  "model_id": "proposed_tradeoff_fusion_a_nomamba_ft256",
+  "model_kwargs": {
+    "boundary_depth": 2,
+    "context_channels": [
+      72,
+      104,
+      144
+    ],
+    "context_depths": [
+      1,
+      1,
+      1
+    ],
+    "detail_depth": 2,
+    "dropout": 0.03,
+    "mamba_expansion": 1.0,
+    "mamba_kernel": 7,
+    "stem_channels": [
+      16,
+      32,
+      48
+    ],
+    "variant": "a_nomamba"
+  },
+  "logit_biases": null,
+  "checkpoint": "/home/nszarif/thesis_reworked/Thesis reworked/checkpoints/weedsgalore_3class/proposed/proposed_tradeoff_fusion_a_nomamba_ft256/proposed_tradeoff_fusion_a_nomamba_ft256/best.pth",
+  "num_classes": 3,
+  "class_names": [
+    "background",
+    "crop",
+    "weed"
+  ],
+  "weed_class_indices": [
+    2
+  ],
+  "input_channels": 5,
+  "band_order": [
+    "R",
+    "G",
+    "B",
+    "RE",
+    "NIR"
+  ],
+  "height": 256,
+  "width": 256,
+  "device": "cpu",
+  "output_dir": "results/weedsgalore_3class/pi4b_proposed_final/accuracy",
+  "summary": {
+    "model": "proposed_tradeoff_fusion_a_nomamba_ft256",
+    "split": "test",
+    "images": 26,
+    "mIoU": 0.7388906973692565,
+    "mean_dice": 0.8400285136384272,
+    "foreground_mIoU": 0.6239451320476732,
+    "foreground_mean_dice": 0.7679710669157338,
+    "pixel_accuracy": 0.9674400916466346,
+    "mean_accuracy": 0.9023703993712582,
+    "weed_macro_iou": 0.6553320307586519,
+    "weed_macro_dice": 0.7917831813576495,
+    "iou_0_background": 0.9687818280124232,
+    "dice_0_background": 0.9841434070838143,
+    "background_iou": 0.9687818280124232,
+    "background_dice": 0.9841434070838143,
+    "iou_1_crop": 0.5925582333366946,
+    "dice_1_crop": 0.7441589524738181,
+    "crop_iou": 0.5925582333366946,
+    "crop_dice": 0.7441589524738181,
+    "iou_2_weed": 0.6553320307586519,
+    "dice_2_weed": 0.7917831813576495,
+    "weed_iou": 0.6553320307586519,
+    "weed_dice": 0.7917831813576495,
+    "pred_dominant_class": 0,
+    "pred_dominant_fraction": 0.910824702336238,
+    "pred_frac_0_background": 0.910824702336238,
+    "pred_frac_1_crop": 0.026502169095552884,
+    "pred_frac_2_weed": 0.06267312856820914,
+    "target_dominant_class": 0,
+    "target_dominant_fraction": 0.9269819993239182,
+    "target_frac_0_background": 0.9269819993239182,
+    "target_frac_1_crop": 0.019841707669771634,
+    "target_frac_2_weed": 0.0531762930063101,
+    "class_schema": "weedsgalore_3class",
+    "base_model": "proposed_tradeoff_fusion",
+    "model_kwargs": "{\"boundary_depth\": 2, \"context_channels\": [72, 104, 144], \"context_depths\": [1, 1, 1], \"detail_depth\": 2, \"dropout\": 0.03, \"mamba_expansion\": 1.0, \"mamba_kernel\": 7, \"stem_channels\": [16, 32, 48], \"variant\": \"a_nomamba\"}",
+    "dataset_config_name": "weedsgalore_3class",
+    "dataset_name": "weedsgalore",
+    "class_mode": "3class",
+    "result_name": "weedsgalore_3class/pi4b_proposed_final",
+    "num_classes": 3,
+    "class_names": "background,crop,weed"
+  }
+}

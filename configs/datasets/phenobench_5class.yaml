@@ -1,0 +1,33 @@
+dataset_config_name: phenobench_5class
+dataset_name: phenobench
+class_mode: 5class
+result_name: phenobench_5class
+task_type: multiclass_semantic_segmentation
+num_classes: 5
+class_names: ["background", "crop", "weed", "partial_crop", "partial_weed"]
+ignore_index: 255
+input_channels: 3
+band_order: ["R", "G", "B"]
+default_vis_channels: [0, 1, 2]
+image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_mode: integer
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+color_mapping: null
+weed_class_indices: [2, 4]
+normalization_mode: per_image_minmax
+description: "PhenoBench official 5-class semantic setup preserving partial crop and partial weed labels."
+source_note: "PhenoBench v1.10 semantics use background (0), crop (1), weed (2), partial crop (3), and partial weed (4)."
+source_url: "https://www.phenobench.org/dataset.html"
+citation_url: "https://arxiv.org/abs/2306.04557"
+expected_folder_structure: "data/phenobench/{train,val,test}/{images,masks}"
+notes:
+  - "Official train is split into project train/val by scripts/organize_raw_datasets.py."
+  - "Official val is used as project test because the official test split has no public masks."
+  - "Use phenobench_3class for collapsed crop/weed/background experiments."
+requires_user_label_mapping: false

@@ -1,0 +1,45 @@
+{
+  "completed": true,
+  "model": "proposed_tradeoff_fusion_m_h1micro_k11_ft256",
+  "base_model": "proposed_tradeoff_fusion",
+  "model_kwargs": {
+    "boundary_depth": 2,
+    "context_channels": [
+      72,
+      104,
+      144
+    ],
+    "context_depths": [
+      1,
+      1,
+      1
+    ],
+    "detail_depth": 2,
+    "dropout": 0.03,
+    "h1_refine_depth": 1,
+    "h2_refine_depth": 1,
+    "mamba_expansion": 1.0,
+    "mamba_kernel": 11,
+    "stem_channels": [
+      16,
+      32,
+      48
+    ],
+    "variant": "h_h1micro_refine"
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/proposed/proposed_tradeoff_fusion_m_h1micro_k11_ft256",
+  "final_epoch": 150,
+  "target_epochs": 150,
+  "next_epoch": 151,
+  "early_stopped": false,
+  "best_score": 0.6532817916438913,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/kaggle/working/Thesis-work/checkpoints/weedsgalore_3class/proposed/proposed_tradeoff_fusion_m_h1micro_k11_ft256/proposed_tradeoff_fusion_m_h1micro_k11_ft256/last.pth",
+  "checkpoint_best": "/kaggle/working/Thesis-work/checkpoints/weedsgalore_3class/proposed/proposed_tradeoff_fusion_m_h1micro_k11_ft256/proposed_tradeoff_fusion_m_h1micro_k11_ft256/best.pth",
+  "training_log": "/kaggle/working/Thesis-work/results/weedsgalore_3class/proposed/proposed_tradeoff_fusion_m_h1micro_k11_ft256/training/proposed_tradeoff_fusion_m_h1micro_k11_ft256/training_log.csv"
+}

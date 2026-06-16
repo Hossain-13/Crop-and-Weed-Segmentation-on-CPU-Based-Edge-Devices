@@ -1,0 +1,36 @@
+{
+  "completed": true,
+  "model": "hctnet_agri_608",
+  "base_model": "hctnet_agri",
+  "model_kwargs": {
+    "channels": [
+      16,
+      24,
+      32,
+      48,
+      64
+    ],
+    "decoder_channels": 48,
+    "dropout": 0.05,
+    "embed_dim": 64,
+    "mlp_ratio": 2.0,
+    "sr_ratio": 2,
+    "transformer_depth": 1,
+    "transformer_heads": 2
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/hctnet_agri_608",
+  "final_epoch": 112,
+  "target_epochs": 150,
+  "next_epoch": 113,
+  "early_stopped": true,
+  "best_score": 0.7191707704371071,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/hctnet_agri_608/hctnet_agri_608/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/hctnet_agri_608/hctnet_agri_608/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/experiments/hctnet_agri_608/training/hctnet_agri_608/training_log.csv"
+}

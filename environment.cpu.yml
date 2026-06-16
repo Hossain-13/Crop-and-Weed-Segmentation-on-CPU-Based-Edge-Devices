@@ -1,0 +1,28 @@
+name: cpu-agri-seg-cpu
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - cpuonly
+  - numpy
+  - pandas
+  - pillow
+  - tqdm
+  - pyyaml
+  - psutil
+  - scikit-image
+  - tifffile
+  - pip:
+      - opencv-python
+      - albumentations
+      - yacs
+      - thop
+      - fvcore
+      - segmentation-models-pytorch
+      - timm
+      - "transformers<5"

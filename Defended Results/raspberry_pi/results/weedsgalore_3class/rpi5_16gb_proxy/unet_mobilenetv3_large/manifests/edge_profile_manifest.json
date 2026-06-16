@@ -1,0 +1,44 @@
+{
+  "timestamp": "20260521_170506",
+  "dataset": {
+    "display_name": "WeedsGalore 3-class",
+    "dataset_config": "weedsgalore_3class",
+    "input_channels": 5,
+    "num_classes": 3,
+    "class_names": "background,crop,weed"
+  },
+  "profile_id": "rpi5_16gb_proxy",
+  "profile": {
+    "display_name": "Raspberry Pi 5 16GB proxy",
+    "target_device": "Raspberry Pi 5 16GB",
+    "proxy_type": "local_x86_cpu_constrained",
+    "threads": 4,
+    "interop_threads": 4,
+    "batch_size": 1,
+    "memory_gb": 16,
+    "env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "NUMEXPR_NUM_THREADS": "4"
+    },
+    "notes": "Primary Raspberry Pi 5 16GB proxy profile. CPU-only, batch-1, four inference threads."
+  },
+  "model_entry": {
+    "model_id": "unet_mobilenetv3_large",
+    "model": "unet_mobilenetv3_large",
+    "family": "mobile_cnn",
+    "comparison_role": "MobileNetV3 U-Net edge baseline",
+    "checkpoints": {
+      "weedsgalore_3class": "checkpoints/weedsgalore_3class/baselines/full_36_official/unet_mobilenetv3_large/best.pth"
+    }
+  },
+  "checkpoint": "checkpoints/weedsgalore_3class/baselines/full_36_official/unet_mobilenetv3_large/best.pth",
+  "height": 608,
+  "width": 608,
+  "split": "test",
+  "warmup": 30,
+  "runs": 100,
+  "repeat": 1,
+  "proxy_warning": "Local x86 CPU-constrained proxy result, not real ARM Raspberry Pi hardware."
+}

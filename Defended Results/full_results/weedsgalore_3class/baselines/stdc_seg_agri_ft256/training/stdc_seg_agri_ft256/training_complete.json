@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "model": "stdc_seg_agri_ft256",
+  "base_model": "stdc_seg_agri",
+  "model_kwargs": {
+    "channels": [
+      32,
+      64,
+      128,
+      192
+    ],
+    "decoder_ch": 96,
+    "dropout": 0.03
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/stdc_seg_agri_ft256",
+  "final_epoch": 113,
+  "target_epochs": 150,
+  "next_epoch": 114,
+  "early_stopped": true,
+  "best_score": 0.6013878251294678,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/stdc_seg_agri_ft256/stdc_seg_agri_ft256/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/stdc_seg_agri_ft256/stdc_seg_agri_ft256/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/experiments/stdc_seg_agri_ft256/training/stdc_seg_agri_ft256/training_log.csv"
+}

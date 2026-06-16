@@ -1,0 +1,3 @@
+timestamp,experiment_name,dataset_config,result_name,model,model_id,step,status,detail
+2026-06-05T01:12:49,frontiers_attention_lite_weedsgalore_3class_608,weedsgalore_3class,weedsgalore_3class/experiments/frontiers_attention_lite_608,frontiers_attention_lite,frontiers_attention_lite_608,accuracy,ok,exit_code=0
+2026-06-05T01:12:56,frontiers_attention_lite_weedsgalore_3class_608,weedsgalore_3class,weedsgalore_3class/experiments/frontiers_attention_lite_608,frontiers_attention_lite,frontiers_attention_lite_608,latency,ok,exit_code=0

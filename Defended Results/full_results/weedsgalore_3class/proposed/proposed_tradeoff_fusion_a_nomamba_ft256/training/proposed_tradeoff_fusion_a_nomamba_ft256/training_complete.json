@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "model": "proposed_tradeoff_fusion_a_nomamba_ft256",
+  "base_model": "proposed_tradeoff_fusion",
+  "model_kwargs": {
+    "boundary_depth": 2,
+    "context_channels": [
+      72,
+      104,
+      144
+    ],
+    "context_depths": [
+      1,
+      1,
+      1
+    ],
+    "detail_depth": 2,
+    "dropout": 0.03,
+    "mamba_expansion": 1.0,
+    "mamba_kernel": 7,
+    "stem_channels": [
+      16,
+      32,
+      48
+    ],
+    "variant": "a_nomamba"
+  },
+  "init_weights": null,
+  "resume": null,
+  "dataset_config_name": "weedsgalore_3class",
+  "dataset_name": "weedsgalore",
+  "class_mode": "3class",
+  "result_name": "weedsgalore_3class/experiments/proposed_tradeoff_fusion_a_nomamba_ft256",
+  "final_epoch": 115,
+  "target_epochs": 150,
+  "next_epoch": 116,
+  "early_stopped": true,
+  "best_score": 0.6021631916825576,
+  "best_metric": "foreground_mIoU",
+  "checkpoint_last": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/proposed_tradeoff_fusion_a_nomamba_ft256/proposed_tradeoff_fusion_a_nomamba_ft256/last.pth",
+  "checkpoint_best": "/home/t2520795/thesis_benchmark/Thesis-work/checkpoints/weedsgalore_3class/experiments/proposed_tradeoff_fusion_a_nomamba_ft256/proposed_tradeoff_fusion_a_nomamba_ft256/best.pth",
+  "training_log": "/home/t2520795/thesis_benchmark/Thesis-work/results/weedsgalore_3class/experiments/proposed_tradeoff_fusion_a_nomamba_ft256/training/proposed_tradeoff_fusion_a_nomamba_ft256/training_log.csv"
+}

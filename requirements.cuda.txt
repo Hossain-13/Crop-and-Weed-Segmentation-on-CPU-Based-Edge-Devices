@@ -1,0 +1,22 @@
+--index-url https://download.pytorch.org/whl/cu128
+--extra-index-url https://pypi.org/simple
+
+torch
+torchvision
+torchaudio
+numpy
+pandas
+pillow
+opencv-python
+albumentations
+tqdm
+pyyaml
+psutil
+scikit-image
+yacs
+tifffile
+thop
+fvcore
+segmentation-models-pytorch
+timm
+transformers<5

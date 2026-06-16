@@ -1,0 +1,24 @@
+# Raspberry Pi 4B CPU inference/evaluation dependencies.
+#
+# Install torch and torchvision first, using the CPU/aarch64 wheel command in
+# raspberry_eval/README_PI4B_PHENOBENCH.md. Keep them out of this file so pip
+# does not accidentally replace a working Pi wheel.
+
+numpy
+pandas
+pillow
+pyyaml
+psutil
+tqdm
+tifffile
+scikit-image
+
+# Needed for thesis-consistent resize/normalization. If this wheel fails on
+# your Pi, see the OpenCV fallback section in the Pi README.
+opencv-python-headless
+albumentations
+
+# Needed by KUNet/SMP and timm-backed model factories.
+segmentation-models-pytorch
+timm
+transformers<5

@@ -1,0 +1,3 @@
+timestamp,experiment_name,dataset_config,result_name,model,model_id,step,status,detail
+2026-06-05T04:55:12,lightm_unet_agri_weedsgalore_3class_ft256,weedsgalore_3class,weedsgalore_3class/experiments/lightm_unet_agri_ft256,lightm_unet_agri,lightm_unet_agri_ft256,accuracy,ok,exit_code=0
+2026-06-05T04:55:21,lightm_unet_agri_weedsgalore_3class_ft256,weedsgalore_3class,weedsgalore_3class/experiments/lightm_unet_agri_ft256,lightm_unet_agri,lightm_unet_agri_ft256,latency,ok,exit_code=0

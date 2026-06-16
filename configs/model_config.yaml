@@ -1,0 +1,18 @@
+models:
+  - fcn_resnet50
+  - fcn_resnet101
+  - deeplabv3_resnet50
+  - deeplabv3_resnet101
+  - deeplabv3_mobilenetv3_large
+  - lraspp_mobilenetv3_large
+  - unet_mobilenet_v2
+  - unet_mobilenetv3_large
+  - deeplabv3plus_mobilenet_v2
+  - deeplabv3plus_mit_b0
+  - fpn_mit_b0
+  - fpn_mobilenetv3_large
+  - linknet_mobilenetv3_large
+  - segformer_b0
+  - pidnet_s
+model_group: official_cpu
+pretrained: true

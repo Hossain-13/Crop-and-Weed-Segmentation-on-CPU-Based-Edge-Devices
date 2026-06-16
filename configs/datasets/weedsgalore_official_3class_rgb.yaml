@@ -1,0 +1,35 @@
+dataset_config_name: weedsgalore_official_3class_rgb
+dataset_name: weedsgalore
+class_mode: official_3class_rgb
+result_name: weedsgalore_official_3class_rgb
+task_type: multiclass_semantic_segmentation
+num_classes: 3
+class_names: ["background", "crop", "weed"]
+ignore_index: 255
+input_channels: 3
+band_order: ["R", "G", "B"]
+default_vis_channels: [0, 1, 2]
+image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".npy"]
+mask_mode: integer
+label_mapping:
+  0: 0
+  1: 1
+  2: 2
+  3: 2
+  4: 2
+  5: 2
+color_mapping: null
+weed_class_indices: [2]
+normalization_mode: raw_0_1
+description: "Official WeedsGalore Table 3 RGB 3-class setup."
+source_note: "Paper reproduction config: RGB input, original 600x600 scenes, no thesis class weighting/sampler recipe."
+source_url: "https://github.com/GFZ/weedsgalore"
+citation_url: "https://arxiv.org/pdf/2502.13103"
+expected_folder_structure: "data/weedsgalore/{train,val,test}/{images,masks}"
+notes:
+  - "Use with official_deeplabv3plus_resnet50 or official_maskformer_resnet50."
+  - "Raw classes 2,3,4,5 are merged into class 2 weed."
+  - "Use the official Table 3 trainer/evaluator path; the generic thesis trainer applies extra normalization."
+requires_user_label_mapping: false
+

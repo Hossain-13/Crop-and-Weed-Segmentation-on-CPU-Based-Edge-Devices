@@ -1,0 +1,30 @@
+# Legacy CPU environment alias.
+# Prefer environment.cpu.yml for final CPU benchmarking and environment.directml.yml for AMD GPU training.
+name: cpu-agri-seg
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch
+  - torchvision
+  - cpuonly
+  - numpy
+  - pandas
+  - pillow
+  - tqdm
+  - pyyaml
+  - psutil
+  - scikit-image
+  - tifffile
+  - pip:
+      - opencv-python
+      - albumentations
+      - yacs
+      - thop
+      - fvcore
+      - segmentation-models-pytorch
+      - timm
+      - "transformers<5"
