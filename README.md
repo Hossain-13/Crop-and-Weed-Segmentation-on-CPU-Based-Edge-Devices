@@ -19,8 +19,7 @@ We compare two groups of models on two datasets:
   Pi 4B, because a model that scores well on a GPU can still be too slow on the device that
   actually goes to the field.
 
-Everything here is set up so you can install the environment once, prepare a dataset, train,
-evaluate, and see the results, on your own machine, without touching our copy of the project.
+
 
 ## What is in here
 
